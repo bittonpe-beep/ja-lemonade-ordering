@@ -45,7 +45,7 @@ const server = http.createServer(async (req,res)=>{
         const lineTotal=Math.round(product[1]*qty*100)/100; total+=lineTotal;
         items.push({id:item.id,name:product[0],quantity:qty,unitPrice:product[1],lineTotal});
       }
-      const order={id:crypto.randomUUID(),name,notes,items,total:Math.round(total*100)/100,status:"New",createdAt:new Date().toISOString()};
+      const subtotal=Math.round(total*100)/100; const tax=Math.round(subtotal*6.5)/100; const order={id:crypto.randomUUID(),name,notes,items,subtotal,taxRate:0.065,tax,total:Math.round((subtotal+tax)*100)/100,status:"New",createdAt:new Date().toISOString()};
       orders.unshift(order);
       return send(res,201,{ok:true,orderId:order.id});
     } catch(e){return send(res,400,{error:"Could not read order."});}
