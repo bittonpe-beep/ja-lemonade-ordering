@@ -9,7 +9,7 @@ let orders = [];
 const menu = {
   lemonade: ["Lemonade", 1], "sweet-tea": ["Iced sweet tea", 1.5],
   "unsweet-tea": ["Iced unsweet tea", .5], "arnold-unsweet": ["Arnold Palmer (unsweet tea)", 1.5],
-  "arnold-sweet": ["Arnold Palmer (sweet tea)", 1.5], water: ["Water", 1], soda: ["Soda", 3],
+  "arnold-sweet": ["Arnold Palmer (sweet tea)", 1.5], water: ["Water", 1], "sparkling-water": ["Sparkling Water", 2], soda: ["Soda", 3],
   brownies: ["Brownies", 1], cookies: ["Cookies (2 pcs)", 1], chips: ["Bag of chips", 2]
 };
 function send(res, status, data, headers={}) {
