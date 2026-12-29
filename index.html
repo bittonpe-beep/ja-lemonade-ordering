@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8e8">
+<title>J.A. Lemonade | Fresh Sips & Sweet Treats</title>
+<style>
+:root{--yellow:#ffd84d;--orange:#f28b35;--ink:#25251f;--cream:#fff8e8;--green:#356b43;--pink:#ff8f87}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 6vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eadfca}
+.logo{font-weight:1000;font-size:1.35rem;letter-spacing:-1px}.logo span{color:#e17a24}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:22px}
+.hero{padding:70px 6vw 62px;background:radial-gradient(circle at 85% 25%,#fff 0 10%,transparent 10.5%),linear-gradient(120deg,#ffe36c,#ffc75e 55%,#ffad62);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:3px;font-weight:900;color:#72501d;font-size:.78rem}
+h1{font-size:clamp(3rem,7vw,6.5rem);line-height:.92;letter-spacing:-.07em;margin:15px 0 20px;max-width:780px}
+.hero p{font-size:1.15rem;max-width:560px;line-height:1.6}
+.lemon{font-size:clamp(8rem,20vw,16rem);text-align:center;filter:drop-shadow(0 18px 12px #b8753650);transform:rotate(-12deg)}
+.btn{border:0;border-radius:999px;padding:14px 23px;background:var(--green);color:white;font-weight:900;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:56px 6vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+h2{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.05em;margin:0}
+.sub{color:#716d61;margin:8px 0 0}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.item{background:#fff;border:1px solid #eee4d4;border-radius:22px;padding:22px;box-shadow:0 7px 24px #5c48200b}
+.item .emoji{font-size:2.4rem}.item h3{margin:12px 0 4px;font-size:1.15rem}.item p{color:#777366;margin:0 0 16px;min-height:22px}
+.item-bottom{display:flex;align-items:center;justify-content:space-between;font-weight:900}
+.price{font-size:1.15rem}.add{border:0;background:var(--yellow);border-radius:50%;width:40px;height:40px;font-size:1.4rem;font-weight:900;cursor:pointer}
+.order-area{background:#f4eddb}.order-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.cart,.checkout{background:#fff;border-radius:22px;padding:24px;border:1px solid #eee4d4}
+.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}
+.qty{display:flex;align-items:center;gap:9px}.qty button{width:28px;height:28px;border:0;border-radius:50%;background:#f5eddb;font-weight:900;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:1.35rem;font-weight:1000;padding-top:18px}
+label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;border:1px solid #ddd3c2;border-radius:12px;padding:12px;font:inherit;background:#fffdf8}textarea{min-height:85px;resize:vertical}
+.checkout .btn{width:100%;margin-top:16px}.muted{font-size:.86rem;color:#777;margin-top:12px;line-height:1.5}
+.empty{color:#777;padding:24px 0}footer{text-align:center;padding:30px 6vw;background:#2e392d;color:#fff4d9}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:50px}.lemon{display:none}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.order-layout{grid-template-columns:1fr}nav a{margin-left:10px;font-size:.9rem}}
+@media(max-width:480px){header{padding:16px 5vw}.menu-grid{grid-template-columns:1fr 1fr;gap:10px}.item{padding:15px}.item p{font-size:.85rem}.item h3{font-size:1rem}.section-head{display:block}}
+</style>
+</head>
+<body>
+<header><div class="logo">J.A. <span>LEMONADE</span></div><nav><a href="#menu">Menu</a><a href="#order">Your order</a></nav></header>
+<main>
+<div class="hero"><div><div class="kicker">Fresh • Sweet • Made with a smile</div><h1>A little sip of sunshine.</h1><p>Cool drinks and delicious treats for your day. Pick your favorites, build your order, and get your order summary ready.</p><a class="btn" href="#menu">Explore the menu</a></div><div class="lemon" aria-hidden="true">🍋</div></div>
+<section id="menu"><div class="section-head"><div><div class="kicker">Made to brighten your day</div><h2>The menu</h2><p class="sub">Tap the plus to add something delicious.</p></div></div>
+<h3>Drinks</h3><div class="menu-grid" id="drinks"></div>
+<h3 style="margin-top:38px">Food & treats</h3><div class="menu-grid" id="food"></div>
+</section>
+<section class="order-area" id="order"><div class="section-head"><div><div class="kicker">Your picks</div><h2>Build your order</h2><p class="sub">Check your items and prepare your order summary.</p></div></div>
+<div class="order-layout"><div class="cart"><h3>Your cart</h3><div id="cart-items"><div class="empty">Your cart is empty. Add something from the menu!</div></div><div class="total"><span>Total</span><span id="total">$0.00</span></div></div>
+<div class="checkout"><h3>Order details</h3><label for="customer">Your name</label><input id="customer" placeholder="Enter your name" autocomplete="name"><label for="notes">Notes (optional)</label><textarea id="notes" placeholder="Any notes about your order?"></textarea><button class="btn" onclick="prepareOrder()">Prepare order summary</button><p class="muted">This is a static website. It can prepare and copy your order summary, but it does not send orders to a business or save them online.</p><div id="summary" aria-live="polite"></div></div></div>
+</section>
+</main>
+<footer><strong>J.A. Lemonade</strong><div>Thanks for stopping by!</div></footer>
+<script>
+const products=[
+{id:"lemonade",name:"Lemonade",price:1,emoji:"🍋",desc:"Classic, refreshing lemonade",group:"drinks"},
+{id:"sweet-tea",name:"Iced sweet tea",price:1.5,emoji:"🧋",desc:"Cool and perfectly sweet",group:"drinks"},
+{id:"unsweet-tea",name:"Iced unsweet tea",price:.5,emoji:"🥤",desc:"Simple and refreshing",group:"drinks"},
+{id:"arnold-unsweet",name:"Arnold Palmer (unsweet tea)",price:1.5,emoji:"🍹",desc:"Lemonade meets unsweet tea",group:"drinks"},
+{id:"arnold-sweet",name:"Arnold Palmer (sweet tea)",price:1.5,emoji:"🍹",desc:"Lemonade meets sweet tea",group:"drinks"},
+{id:"water",name:"Water",price:1,emoji:"💧",desc:"A cool, refreshing classic",group:"drinks"},
+{id:"brownies",name:"Brownies",price:1,emoji:"🍫",desc:"Rich chocolatey goodness",group:"food"},
+{id:"cookies",name:"Cookies (2 pcs)",price:1,emoji:"🍪",desc:"Two tasty cookies",group:"food"},
+{id:"chips",name:"Bag of chips",price:2,emoji:"🥔",desc:"A crunchy snack",group:"food"}
+];
+const cart={};
+const money=n=>"$"+n.toFixed(2);
+function renderMenu(){for(const group of ["drinks","food"]){document.getElementById(group).innerHTML=products.filter(p=>p.group===group).map(p=>'<article class="item"><div class="emoji">'+p.emoji+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="item-bottom"><span class="price">'+money(p.price)+'</span><button class="add" aria-label="Add '+p.name+'" onclick="changeQty(\''+p.id+'\',1)">+</button></div></article>').join("");}}
+function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderCart();}
+function renderCart(){const entries=products.filter(p=>cart[p.id]);const el=document.getElementById("cart-items");if(!entries.length){el.innerHTML='<div class="empty">Your cart is empty. Add something from the menu!</div>';}else{el.innerHTML=entries.map(p=>'<div class="cart-row"><span>'+p.emoji+' '+p.name+'</span><div class="qty"><button aria-label="Remove one '+p.name+'" onclick="changeQty(\''+p.id+'\',-1)">−</button><strong>'+cart[p.id]+'</strong><button aria-label="Add one '+p.name+'" onclick="changeQty(\''+p.id+'\',1)">+</button></div><strong>'+money(p.price*cart[p.id])+'</strong></div>').join("");}document.getElementById("total").textContent=money(entries.reduce((s,p)=>s+p.price*cart[p.id],0));}
+function prepareOrder(){const name=document.getElementById("customer").value.trim();const entries=products.filter(p=>cart[p.id]);const out=document.getElementById("summary");if(!entries.length){out.textContent="Please add at least one item.";return;}if(!name){out.textContent="Please enter your name.";document.getElementById("customer").focus();return;}const lines=["J.A. LEMONADE ORDER","Name: "+name,"",...entries.map(p=>cart[p.id]+" × "+p.name+" — "+money(p.price*cart[p.id])),"","TOTAL: "+money(entries.reduce((s,p)=>s+p.price*cart[p.id],0))];const notes=document.getElementById("notes").value.trim();if(notes)lines.push("Notes: "+notes);const summary=lines.join("\n");out.innerHTML='<p style="white-space:pre-line;background:#fff8e8;padding:12px;border-radius:12px"></p><button class="btn" id="copy" type="button">Copy order summary</button>';out.querySelector("p").textContent=summary;document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary);document.getElementById("copy").textContent="Copied!";}catch(e){out.querySelector("p").textContent=summary+"\n\nSelect and copy this text.";}};}
+renderMenu();renderCart();
+</script>
+</body>
+</html>
