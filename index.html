@@ -40,12 +40,12 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 <body>
 <header><div class="logo">J.A. <span>LEMONADE</span></div><nav><a href="#menu">Menu</a><a href="#order">Your order</a></nav></header>
 <main>
-<div class="hero"><div><div class="kicker">Fresh • Sweet • Made with a smile</div><h1>A little sip of sunshine.</h1><p>Cool drinks and delicious treats for your day. Pick your favorites, build your order, and get your order summary ready.</p><a class="btn" href="#menu">Explore the menu</a></div><div class="lemon" aria-hidden="true">🍋</div></div>
+<div class="hero"><div><div class="kicker">Fresh • Sweet • Made with a smile</div><h1>A little sip of sunshine.</h1><p>Cool drinks and delicious treats for your day. Pick your favorites, build your order and send it straight to our staff.</p><a class="btn" href="#menu">Explore the menu</a></div><div class="lemon" aria-hidden="true">🍋</div></div>
 <section id="menu"><div class="section-head"><div><div class="kicker">Made to brighten your day</div><h2>The menu</h2><p class="sub">Tap the plus to add something delicious.</p></div></div>
 <h3>Drinks</h3><div class="menu-grid" id="drinks"></div>
 <h3 style="margin-top:38px">Food & treats</h3><div class="menu-grid" id="food"></div>
 </section>
-<section class="order-area" id="order"><div class="section-head"><div><div class="kicker">Your picks</div><h2>Build your order</h2><p class="sub">Check your items and prepare your order summary.</p></div></div>
+<section class="order-area" id="order"><div class="section-head"><div><div class="kicker">Your picks</div><h2>Build your order</h2><p class="sub">Check your items, then send your order to our staff.</p></div></div>
 <div class="order-layout"><div class="cart"><h3>Your cart</h3><div id="cart-items"><div class="empty">Your cart is empty. Add something from the menu!</div></div><div class="total"><span>Total</span><span id="total">$0.00</span></div></div>
 <div class="checkout"><h3>Order details</h3><label for="customer">Your name</label><input id="customer" placeholder="Enter your name" autocomplete="name"><label for="notes">Notes (optional)</label><textarea id="notes" placeholder="Any notes about your order?"></textarea><button class="btn" onclick="placeOrder()">Place order</button><p class="muted">Your order will be sent to the J.A. Lemonade staff dashboard.</p><div id="summary" aria-live="polite"></div></div></div>
 </section>
