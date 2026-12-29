@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 const PORT = process.env.PORT || 10000;
 const STAFF_PASSWORD = process.env.STAFF_PASSWORD;
-const CUSTOMER_ORIGIN = "https://ja-lemonade-ordering.onrender.com";
+const CUSTOMER_ORIGIN = "https://ja-lemonade-orders.onrender.com";
 let orders = [];
 const menu = {
   lemonade: ["Lemonade", 1], "sweet-tea": ["Iced sweet tea", 1.5],
