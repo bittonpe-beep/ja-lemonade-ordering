@@ -5,7 +5,9 @@ const crypto = require("crypto");
 const PORT = process.env.PORT || 10000;
 const STAFF_PASSWORD = process.env.STAFF_PASSWORD;
 const CUSTOMER_ORIGIN = "https://ja-lemonade-orders.onrender.com";
-let orders = [];\nlet reviews = [];\nconst reviewAttempts = new Map();
+let orders = [];
+let reviews = [];
+const reviewAttempts = new Map();
 const menu = {
   lemonade: ["Lemonade", 1], "sweet-tea": ["Iced sweet tea", 1.5],
   "unsweet-tea": ["Iced unsweet tea", .5], "arnold-unsweet": ["Arnold Palmer (unsweet tea)", 1.5],
