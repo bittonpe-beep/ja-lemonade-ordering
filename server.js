@@ -5,7 +5,7 @@ const crypto = require("crypto");
 const PORT = process.env.PORT || 10000;
 const STAFF_PASSWORD = process.env.STAFF_PASSWORD;
 const CUSTOMER_ORIGIN = "https://ja-lemonade-orders.onrender.com";
-let orders = [];
+let orders = [];\nlet reviews = [];\nconst reviewAttempts = new Map();
 const menu = {
   lemonade: ["Lemonade", 1], "sweet-tea": ["Iced sweet tea", 1.5],
   "unsweet-tea": ["Iced unsweet tea", .5], "arnold-unsweet": ["Arnold Palmer (unsweet tea)", 1.5],
@@ -34,6 +34,18 @@ const server = http.createServer(async (req,res)=>{
   if(req.method==="OPTIONS"){res.writeHead(204);return res.end();}
   const url = new URL(req.url,"http://localhost");
   if(url.pathname==="/healthz") return send(res,200,{ok:true});
+  if(url.pathname==="/api/reviews" && req.method==="GET") return send(res,200,{reviews});
+  if(url.pathname==="/api/reviews" && req.method==="POST"){
+    try {
+      const body=await readBody(req), name=String(body.name||"").trim(), text=String(body.text||"").trim(), rating=Number(body.rating);
+      if(!name || name.length>60 || !Number.isInteger(rating) || rating<1 || rating>5 || text.length<10 || text.length>1000) return send(res,400,{error:"Please enter a name, choose 1–5 stars, and write 10–1000 characters."});
+      const ip=String(req.headers["x-forwarded-for"]||req.socket.remoteAddress||"unknown").split(",")[0].trim(); const now=Date.now(); const recent=(reviewAttempts.get(ip)||[]).filter(t=>now-t<10*60*1000);
+      if(recent.length>=5) return send(res,429,{error:"You have posted several reviews recently. Please try again later."});
+      recent.push(now); reviewAttempts.set(ip,recent);
+      const review={id:crypto.randomUUID(),name,rating,text,createdAt:new Date().toISOString()}; reviews.unshift(review); if(reviews.length>500)reviews.length=500;
+      return send(res,201,{ok:true,reviews});
+    } catch(e){return send(res,400,{error:"Could not read review."});}
+  }
   if(url.pathname==="/api/orders" && req.method==="POST"){
     try {
       const body=await readBody(req), name=String(body.name||"").trim(), notes=String(body.notes||"").trim();
