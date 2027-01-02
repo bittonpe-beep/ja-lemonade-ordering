@@ -11,8 +11,10 @@ const reviewAttempts = new Map();
 const menu = {
   lemonade: ["Lemonade", 1], "sweet-tea": ["Iced sweet tea", 1.5],
   "unsweet-tea": ["Iced unsweet tea", .5], "arnold-unsweet": ["Arnold Palmer (unsweet tea)", 1.5],
-  "arnold-sweet": ["Arnold Palmer (sweet tea)", 1.5], water: ["Water", 1], "sparkling-water": ["Sparkling Water", 2], soda: ["Soda", 3],
-  brownies: ["Brownies", 1], cookies: ["Cookies (2 pcs)", 1], chips: ["Bag of chips", 2]
+  "arnold-sweet": ["Arnold Palmer (sweet tea)", 1.5], water: ["Water", 1], "sparkling-water": ["Sparkling Water", 2],
+  sprite: ["Sprite", 3], coke: ["Coke", 3], "coke-zero": ["Coke Zero", 3], "dr-pepper": ["Dr Pepper", 3],
+  brownies: ["Brownies", 1], cookies: ["Cookies (2 pcs)", 1],
+  lays: ["Lay’s", 2], cheetos: ["Cheetos", 2], doritos: ["Doritos", 2], fritos: ["Fritos", 2], ruffles: ["Ruffles", 2], funyuns: ["Funyuns", 2], popcorn: ["Popcorn", 2]
 };
 function send(res, status, data, headers={}) {
   res.writeHead(status, {"Content-Type":"application/json; charset=utf-8", ...headers});
